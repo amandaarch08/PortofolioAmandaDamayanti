@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Amanda Damayanti</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#1a0f12;
+  --bg2:#221318;
+  --bg3:#2e1a20;
+  --cream:#f5ede4;
+  --cream2:#e8d8cc;
+  --burgundy:#7c2d3e;
+  --plum:#4a1942;
+  --mauve:#9e6878;
+  --dusty:#c4a0a8;
+  --gold:#c9a96e;
+  --rose:#b85c6e;
+  --border:rgba(196,160,168,0.15);
+  --border2:rgba(196,160,168,0.25);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,.logo{font-family:'Cormorant Garamond',serif}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(26,15,18,0.9);backdrop-filter:blur(16px);border-bottom:0.5px solid var(--border)}
+.logo{font-size:1.4rem;font-weight:400;font-style:italic;color:var(--dusty);letter-spacing:0.05em}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{color:var(--dusty);text-decoration:none;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;font-family:'DM Sans',sans-serif;font-weight:300}
+.nav-links a:hover{color:var(--cream)}
+
+section{min-height:100vh;padding:8rem 3rem 5rem}
+
+/* HERO */
+#hero{display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-eyebrow{font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--mauve);margin-bottom:2rem;font-family:'DM Sans',sans-serif;font-weight:300}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,9vw,8rem);font-weight:300;line-height:1;margin-bottom:0.5rem;color:var(--cream)}
+.hero-name em{font-style:italic;color:var(--dusty)}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,2rem);font-weight:300;font-style:italic;color:var(--mauve);margin-bottom:2rem}
+.hero-desc{font-size:0.95rem;color:rgba(245,237,228,0.55);max-width:420px;line-height:1.9;margin-bottom:3rem;font-weight:300}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap}
+.btn-prim{background:var(--burgundy);color:var(--cream);border:none;padding:0.85rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:400;letter-spacing:0.08em;cursor:pointer;transition:all 0.3s}
+.btn-prim:hover{background:var(--rose)}
+.btn-ghost{background:transparent;color:var(--dusty);border:0.5px solid var(--border2);padding:0.85rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;letter-spacing:0.08em;cursor:pointer;transition:all 0.3s}
+.btn-ghost:hover{border-color:var(--dusty);color:var(--cream)}
+.hero-deco{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,45,62,0.18) 0%,rgba(74,25,66,0.1) 50%,transparent 75%);pointer-events:none}
+.hero-line{position:absolute;bottom:3rem;left:3rem;display:flex;align-items:center;gap:1rem;color:var(--mauve);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:300}
+.hero-line::before{content:'';display:block;width:40px;height:0.5px;background:var(--mauve)}
+
+/* SECTIONS SHARED */
+.section-eyebrow{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--mauve);margin-bottom:1rem;font-family:'DM Sans',sans-serif;font-weight:300}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:300;line-height:1.1;margin-bottom:2.5rem;color:var(--cream)}
+.section-title em{font-style:italic;color:var(--dusty)}
+
+/* ABOUT */
+#about{display:flex;flex-direction:column;justify-content:center}
+.about-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start;max-width:1000px}
+.about-text p{color:rgba(245,237,228,0.65);font-size:0.95rem;line-height:1.95;margin-bottom:1.3rem;font-weight:300}
+.about-text p em{color:var(--dusty);font-style:normal}
+.stats-col{display:flex;flex-direction:column;gap:1px;border:0.5px solid var(--border)}
+.stat-row{padding:1.5rem 1.8rem;border-bottom:0.5px solid var(--border);transition:background 0.3s}
+.stat-row:last-child{border-bottom:none}
+.stat-row:hover{background:rgba(196,160,168,0.05)}
+.stat-big{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--dusty);line-height:1}
+.stat-sm{font-size:0.78rem;color:var(--mauve);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;font-weight:300}
+
+/* PROJECTS */
+#projects{display:flex;flex-direction:column}
+.proj-carousel-wrap{position:relative;width:100%}
+.proj-carousel{display:flex;gap:1px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1rem;cursor:grab;user-select:none}
+.proj-carousel:active{cursor:grabbing}
+.proj-carousel::-webkit-scrollbar{display:none}
+.proj-card{flex:0 0 300px;padding:2rem;background:var(--bg2);transition:background 0.3s;cursor:pointer;border:0.5px solid var(--border);min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.proj-card:hover{background:var(--bg3);border-color:var(--border2)}
+.proj-num{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--mauve);margin-bottom:1.2rem;font-style:italic}
+.proj-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--cream);margin-bottom:0.7rem}
+.proj-desc{font-size:0.85rem;color:rgba(245,237,228,0.5);line-height:1.75;margin-bottom:1.3rem;font-weight:300;flex:1}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap}
+.proj-tag{border:0.5px solid var(--border2);color:var(--dusty);padding:3px 10px;font-size:0.72rem;letter-spacing:0.08em}
+.proj-nav{display:flex;align-items:center;gap:1rem;margin-top:1.5rem}
+.proj-arrow{background:transparent;border:0.5px solid var(--border2);color:var(--dusty);width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:all 0.2s;flex-shrink:0}
+.proj-arrow:hover{border-color:var(--dusty);color:var(--cream);background:rgba(196,160,168,0.05)}
+.proj-scroll-hint{font-size:0.72rem;color:var(--mauve);letter-spacing:0.12em;text-transform:uppercase;font-weight:300}
+
+/* SKILLS GLOBE */
+#skills{display:flex;flex-direction:column;align-items:center;text-align:center}
+.globe-sub{color:var(--mauve);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:2.5rem;font-weight:300}
+#globe-container{position:relative;width:520px;height:520px;cursor:grab;user-select:none}
+#globe-container:active{cursor:grabbing}
+#globe-canvas{width:100%;height:100%}
+
+/* EXPERIENCE */
+#experience{display:flex;flex-direction:column;justify-content:center}
+.exp-list{max-width:720px}
+.exp-item{display:grid;grid-template-columns:140px 1fr;gap:2rem;padding:2rem 0;border-bottom:0.5px solid var(--border)}
+.exp-item:first-child{border-top:0.5px solid var(--border)}
+.exp-period{font-family:'Cormorant Garamond',serif;font-size:0.9rem;font-style:italic;color:var(--mauve);padding-top:3px}
+.exp-role{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--cream);margin-bottom:0.3rem}
+.exp-company{font-size:0.8rem;color:var(--dusty);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem;font-weight:300}
+.exp-desc{font-size:0.88rem;color:rgba(245,237,228,0.55);line-height:1.8;font-weight:300}
+
+/* CONTACT */
+#contact{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.contact-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(124,45,62,0.12) 0%,transparent 70%);pointer-events:none}
+.contact-inner{max-width:600px;position:relative}
+.contact-big{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:300;line-height:1;margin-bottom:1.5rem;color:var(--cream)}
+.contact-big em{font-style:italic;color:var(--dusty)}
+.contact-sub{color:rgba(245,237,228,0.5);font-size:0.9rem;line-height:1.9;margin-bottom:3rem;font-weight:300}
+.contact-links{display:flex;gap:1px;flex-wrap:wrap;justify-content:center}
+.contact-link{background:var(--bg2);border:0.5px solid var(--border);padding:0.9rem 2rem;color:var(--dusty);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.3s;font-weight:300}
+.contact-link:hover{background:var(--burgundy);color:var(--cream);border-color:var(--burgundy)}
+
+footer{text-align:center;padding:2rem 3rem;color:var(--mauve);font-size:0.75rem;letter-spacing:0.1em;border-top:0.5px solid var(--border)}
+
+@media(max-width:680px){
+  .about-wrap{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:0.5rem}
+  #globe-container{width:320px;height:320px}
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.2rem}
+  section{padding:7rem 1.5rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Amanda Damayanti</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-deco"></div>
+  <p class="hero-eyebrow">— information systems student</p>
+  <h1 class="hero-name">Amanda<br><em>Damayanti</em></h1>
+  <p class="hero-tagline">Information Systems Student & Technology Enthusiast</p>
+  <p class="hero-desc">Exploring the intersection of technology, system analysis, and user-centered digital solutions. Based in Indonesia and open to learning, collaboration, and internship opportunities.</p>
+  <div class="hero-btns">
+    <button class="btn-prim" onclick="document.querySelector('#projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+    <button class="btn-ghost" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+  </div>
+  <div class="hero-line">scroll to explore</div>
+</section>
+
+<section id="about">
+  <p class="section-eyebrow">— About</p>
+  <h2 class="section-title">An Information Systems student<br><em>driven by curiosity</em></h2>
+  <div class="about-wrap">
+    <div class="about-text">
+      <p>I'm an <em>Information Systems student at Institut Teknologi PLN (ITPLN)</em> with an interest in software development, UI/UX design, data analytics, and machine learning. I enjoy exploring how technology can solve real problems and improve the way people interact with digital systems.</p>
+      <p>Through academic projects and campus activities, I have explored mobile and web application development, IoT, and data-driven approaches. I value analytical thinking, collaboration, and continuous learning, and I am eager to grow through practical experience in a professional environment.</p>
+    </div>
+    <div class="stats-col">
+      <div class="stat-row"><div class="stat-big">05</div><div class="stat-sm">Current Semester</div></div>
+      <div class="stat-row"><div class="stat-big">S1</div><div class="stat-sm">Information Systems</div></div>
+      <div class="stat-row"><div class="stat-big">ITPLN</div><div class="stat-sm">University</div></div>
+      <div class="stat-row"><div class="stat-big">∞</div><div class="stat-sm">Curiosity to Learn</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-eyebrow">— Projects</p>
+  <h2 class="section-title">Academic work &<br><em>selected projects</em></h2>
+  <div class="proj-carousel-wrap">
+    <div class="proj-carousel" id="projCarousel">
+      <div class="proj-card"><div><div class="proj-num">01</div><h3 class="proj-title">Amaraga — Personal Finance Tracker</h3><p class="proj-desc">A Flutter and Dart mobile application developed to help users record income and expenses, organize transactions, and monitor personal financial activity. Focused on interface development, navigation, and local data management.</p></div><div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">Dart</span><span class="proj-tag">SQLite</span></div></div>
+      <div class="proj-card"><div><div class="proj-num">02</div><h3 class="proj-title">SmartRoom — IoT Project</h3><p class="proj-desc">A team-based smart room project exploring connected-device monitoring and automation using ESP32, sensor integration, and communication between system components.</p></div><div class="proj-tags"><span class="proj-tag">IoT</span><span class="proj-tag">ESP32</span><span class="proj-tag">System Integration</span></div></div>
+      <div class="proj-card"><div><div class="proj-num">03</div><h3 class="proj-title">LokerKu — Job Information Platform</h3><p class="proj-desc">A web-based academic project focused on presenting job-related information. Involved understanding system requirements, designing application features, and contributing to web application development.</p></div><div class="proj-tags"><span class="proj-tag">Web Development</span><span class="proj-tag">System Analysis</span></div></div>
+      <div class="proj-card"><div><div class="proj-num">04</div><h3 class="proj-title">Machine Learning & Data Analysis</h3><p class="proj-desc">Academic exercises involving data preparation, model development, prediction, and evaluation using Python notebooks. Explored machine learning approaches such as Linear Regression, Decision Tree, and neural-network-based models.</p></div><div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Google Colab</span><span class="proj-tag">Jupyter</span></div></div>
+      <div class="proj-card"><div><div class="proj-num">05</div><h3 class="proj-title">SIAKAD & Task Planner</h3><p class="proj-desc">An academic application project exploring account registration, login, database-backed user data, and student task management. Focused on connecting application interfaces with backend services and MySQL data.</p></div><div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span></div></div>
+    </div>
+    <div class="proj-nav">
+      <button class="proj-arrow" id="projPrev">&#8592;</button>
+      <button class="proj-arrow" id="projNext">&#8594;</button>
+      <span class="proj-scroll-hint">drag or use arrows to explore</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-eyebrow">— Skills</p>
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="globe-sub">drag to rotate</p>
+  <div id="globe-container">
+    <canvas id="globe-canvas"></canvas>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="section-eyebrow">— Experience</p>
+  <h2 class="section-title">Campus<br><em>involvement</em></h2>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-period">2026–2027</div>
+      <div><div class="exp-role">Information and Communication Expert Staff</div><div class="exp-company">Executive Board of HIMASI (BPH HIMASI)</div><div class="exp-desc">Serving as an Expert Staff member in the Information and Communication division of HIMASI's Executive Board, contributing to the organization's information and communication activities.</div></div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">2025–2026</div>
+      <div><div class="exp-role">Inventory Staff</div><div class="exp-company">AKSI SOSIAL ITPLN</div><div class="exp-desc">Served as an Inventory Staff member for AKSI SOSIAL ITPLN, supporting the organization's inventory-related activities and operational needs.</div></div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">2024–2025</div>
+      <div><div class="exp-role">Domestic Affairs Intern</div><div class="exp-company">Executive Board of HIMASI (BPH HIMASI)</div><div class="exp-desc">Participated as an intern in the Domestic Affairs division of HIMASI's Executive Board, gaining organizational experience and supporting the division's activities.</div></div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">Campus Organization</div>
+      <div><div class="exp-role">Event Committee Member & Meeting Moderator</div><div class="exp-company">Society of Renewable Energy (SRE) ITPLN</div><div class="exp-desc">Contributed to an environmental awareness initiative at Gelora Bung Karno (GBK), including preparing an educational e-book about waste management for participants. Also facilitated discussions as a moderator during committee coordination meetings and supported event preparation.</div></div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">Event Committee</div>
+      <div><div class="exp-role">Registration & Participant Liaison Staff</div><div class="exp-company">National English Competition (NEC)</div><div class="exp-desc">Supported event operations by managing participant registration, assisting with attendance verification, providing event information, and guiding participants to their designated seating areas to help maintain an orderly event flow.</div></div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">Education</div>
+      <div><div class="exp-role">Bachelor's Degree in Information Systems — In Progress</div><div class="exp-company">Institut Teknologi PLN (ITPLN)</div><div class="exp-desc">Fifth-semester student with academic interests in information systems, software development, UI/UX design, data analytics, machine learning, and project management.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <p class="section-eyebrow">— Contact</p>
+    <h2 class="contact-big">Let's work<br><em>together</em></h2>
+    <p class="contact-sub">I am open to internship opportunities, academic collaborations, and conversations about technology and meaningful digital solutions.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="amandamoesaa@gmail.com">Email</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/amanda-damayanti-7814b2415/">LinkedIn</a>
+      <a class="contact-link" href="https://github.com/amandaarch08">GitHub</a>
+      
+    </div>
+  </div>
+</section>
+
+<footer>crafted with care — Amanda Damayanti © 2026</footer>
+
+<script>
+const canvas = document.getElementById('globe-canvas');
+const container = document.getElementById('globe-container');
+const ctx = canvas.getContext('2d');
+
+function resize(){
+  const s = container.clientWidth;
+  canvas.width = s * window.devicePixelRatio;
+  canvas.height = s * window.devicePixelRatio;
+  canvas.style.width = s+'px';
+  canvas.style.height = s+'px';
+}
+resize();
+window.addEventListener('resize',()=>{resize();draw()});
+
+const skills = [
+  {label:'Python',color:'#c4a0a8'},{label:'Dart',color:'#9e6878'},
+  {label:'Flutter',color:'#b85c6e'},{label:'PHP',color:'#e8d8cc'},
+  {label:'SQL',color:'#c4a0a8'},{label:'MySQL',color:'#c9a96e'},
+  {label:'Figma',color:'#9e6878'},{label:'ESP32',color:'#b85c6e'},
+  {label:'Jupyter',color:'#c4a0a8'},{label:'Google Colab',color:'#e8d8cc'},
+  {label:'Jira',color:'#c9a96e'},{label:'XAMPP',color:'#9e6878'},
+  {label:'HTML',color:'#b85c6e'},{label:'CSS',color:'#c4a0a8'},
+  {label:'GitHub',color:'#e8d8cc'},{label:'System Analysis',color:'#c9a96e'}
+];
+
+const N=skills.length;
+const phi=Math.PI*(3-Math.sqrt(5));
+const points=skills.map((s,i)=>{
+  const y=1-(i/(N-1))*2;
+  const r=Math.sqrt(1-y*y);
+  const theta=phi*i;
+  return{x:Math.cos(theta)*r,y,z:Math.sin(theta)*r,skill:s};
+});
+
+let rotX=0.3,rotY=0,velX=0,velY=0.004;
+let dragging=false,lastMX=0,lastMY=0;
+
+function project(p,W){
+  const cosX=Math.cos(rotX),sinX=Math.sin(rotX);
+  const cosY=Math.cos(rotY),sinY=Math.sin(rotY);
+  let{x,y,z}=p;
+  let y2=y*cosX-z*sinX,z2=y*sinX+z*cosX;
+  let x3=x*cosY+z2*sinY,z3=-x*sinY+z2*cosY;
+  const scale=W*0.34;
+  const cx=W/2,cy=W/2,fov=W*1.8;
+  const pz=fov/(fov+z3*scale);
+  return{sx:cx+x3*scale*pz,sy:cy-y2*scale*pz,pz,z3,skill:p.skill};
+}
+
+function draw(){
+  const W=canvas.width;
+  ctx.clearRect(0,0,W,W);
+  const cx=W/2,cy=W/2,R=W*0.36;
+
+  const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  grad.addColorStop(0,'rgba(124,45,62,0.12)');
+  grad.addColorStop(0.6,'rgba(74,25,66,0.06)');
+  grad.addColorStop(1,'transparent');
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);
+  ctx.fillStyle=grad;ctx.fill();
+
+  ctx.strokeStyle='rgba(196,160,168,0.07)';ctx.lineWidth=0.6;
+  for(let i=0;i<8;i++){
+    const a=(i/8)*Math.PI*2;
+    ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(a)),R,0,0,Math.PI*2);ctx.stroke();
+  }
+  for(let i=1;i<5;i++){
+    const lat=(i/5)*Math.PI;
+    const rr=R*Math.sin(lat),yy=cy-R*Math.cos(lat);
+    ctx.beginPath();ctx.ellipse(cx,yy,rr,rr*0.14,0,0,Math.PI*2);ctx.stroke();
+  }
+
+  const projected=points.map(p=>project(p,W));
+  projected.sort((a,b)=>a.z3-b.z3);
+
+  projected.forEach(p=>{
+    const depth=(p.z3+1)/2;
+    const alpha=0.15+depth*0.85;
+    const size=(W*0.03+depth*W*0.022)*p.pz;
+    const labelFont=Math.max(8,Math.floor(size*0.29));
+    const{skill}=p;
+    const col=skill.color;
+
+    ctx.save();
+    ctx.globalAlpha=alpha;
+
+    ctx.font=`300 ${labelFont}px 'DM Sans',sans-serif`;
+    const tw=ctx.measureText(skill.label).width+size*1.4;
+    const th=size*0.75;
+    const rx=p.sx-tw/2,ry=p.sy-th/2,rr=th/2;
+
+    ctx.beginPath();
+    ctx.moveTo(rx+rr,ry);ctx.lineTo(rx+tw-rr,ry);
+    ctx.quadraticCurveTo(rx+tw,ry,rx+tw,ry+rr);
+    ctx.lineTo(rx+tw,ry+th-rr);
+    ctx.quadraticCurveTo(rx+tw,ry+th,rx+tw-rr,ry+th);
+    ctx.lineTo(rx+rr,ry+th);
+    ctx.quadraticCurveTo(rx,ry+th,rx,ry+th-rr);
+    ctx.lineTo(rx,ry+rr);
+    ctx.quadraticCurveTo(rx,ry,rx+rr,ry);
+    ctx.closePath();
+    ctx.fillStyle='rgba(34,19,24,0.9)';ctx.fill();
+    ctx.strokeStyle=col;ctx.lineWidth=0.6+depth*0.6;ctx.stroke();
+
+    ctx.beginPath();ctx.arc(rx+rr+2,p.sy,2+depth*1.5,0,Math.PI*2);
+    ctx.fillStyle=col;ctx.fill();
+
+    ctx.font=`300 ${labelFont}px 'DM Sans',sans-serif`;
+    ctx.fillStyle=col;
+    ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText(skill.label,rx+rr*2+6,p.sy);
+    ctx.restore();
+  });
+}
+
+function animate(){
+  if(!dragging){rotY+=velY;rotX+=velX*0.3;}
+  draw();
+  requestAnimationFrame(animate);
+}
+animate();
+
+function getMX(e){return e.touches?e.touches[0].clientX:e.clientX}
+function getMY(e){return e.touches?e.touches[0].clientY:e.clientY}
+
+container.addEventListener('mousedown',e=>{dragging=true;lastMX=getMX(e);lastMY=getMY(e);velX=0;velY=0});
+container.addEventListener('touchstart',e=>{dragging=true;lastMX=getMX(e);lastMY=getMY(e);velX=0;velY=0},{passive:true});
+window.addEventListener('mousemove',e=>{
+  if(!dragging)return;
+  const dx=getMX(e)-lastMX,dy=getMY(e)-lastMY;
+  rotY+=dx*0.01;rotX+=dy*0.01;
+  velY=dx*0.007;velX=dy*0.007;
+  lastMX=getMX(e);lastMY=getMY(e);
+});
+window.addEventListener('touchmove',e=>{
+  if(!dragging)return;
+  const dx=getMX(e)-lastMX,dy=getMY(e)-lastMY;
+  rotY+=dx*0.01;rotX+=dy*0.01;
+  velY=dx*0.007;velX=dy*0.007;
+  lastMX=getMX(e);lastMY=getMY(e);
+},{passive:true});
+window.addEventListener('mouseup',()=>dragging=false);
+window.addEventListener('touchend',()=>dragging=false);
+
+// --- Project Carousel ---
+const carousel = document.getElementById('projCarousel');
+const cardWidth = 300 + 1; // card width + gap
+
+document.getElementById('projNext').addEventListener('click',()=>{
+  carousel.scrollBy({left: cardWidth * 2, behavior:'smooth'});
+});
+document.getElementById('projPrev').addEventListener('click',()=>{
+  carousel.scrollBy({left: -cardWidth * 2, behavior:'smooth'});
+});
+
+// drag to scroll
+let isDragging=false, startX=0, scrollStart=0;
+carousel.addEventListener('mousedown',e=>{
+  isDragging=true; startX=e.pageX; scrollStart=carousel.scrollLeft;
+  carousel.style.cursor='grabbing';
+});
+window.addEventListener('mousemove',e=>{
+  if(!isDragging)return;
+  e.preventDefault();
+  carousel.scrollLeft = scrollStart-(e.pageX-startX);
+});
+window.addEventListener('mouseup',()=>{isDragging=false;carousel.style.cursor='grab';});
+</script>
+</body>
+</html>
